@@ -1,0 +1,101 @@
+"use strict";
+(function () {
+  var bar = document.querySelector(".progress"), head = document.querySelector("header");
+  var links = [].slice.call(document.querySelectorAll("header nav a"));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function tick() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    head.classList.toggle("scrolled", scrollY > 8);
+    var cur = -1;
+    secs.forEach(function (el, n) { if (el && el.getBoundingClientRect().top <= 120) cur = n; });
+    if (max > 0 && scrollY >= max - 2) cur = secs.length - 1;
+    links.forEach(function (a, n) { a.classList.toggle("active", n === cur); });
+  }
+  addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); tick();
+})();
+(function () {
+  var list = document.getElementById("tillagg-lista"), btn = document.getElementById("tillagg-knapp");
+  if (!list || !btn || list.children.length <= 8) return;
+  var extra = list.children.length - 8;
+  function set(open) {
+    list.classList.toggle("collapsed", !open);
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Visa färre" : "Visa fler (" + extra + " till)";
+  }
+  btn.hidden = false; set(false);
+  btn.addEventListener("click", function () {
+    var open = btn.getAttribute("aria-expanded") !== "true";
+    set(open);
+    if (!open) document.getElementById("tillagg").scrollIntoView();
+  });
+})();
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("section h2, section .lead, .card, table, details").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+}
+
+// Recensioner. Listan i recensioner.json skrivs bara av sidans ägare; ingenting
+// som en besökare skickar in publiceras automatiskt. Varje post kontrolleras
+// ändå här, och all text sätts med textContent så att den aldrig tolkas som HTML.
+(function () {
+  var box = document.getElementById("recensioner-lista");
+  if (!box || !window.fetch) return;
+  var MAX = 60;
+
+  function text(v, max) {
+    if (typeof v !== "string") return null;
+    v = v.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202f\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
+    return v.length >= 1 && v.length <= max ? v : null;
+  }
+  function valid(r) {
+    if (!r || typeof r !== "object" || Array.isArray(r)) return null;
+    var namn = text(r.namn, 40), txt = text(r.text, 600);
+    var bil = r.bil === undefined || r.bil === "" ? "" : text(r.bil, 60);
+    var betyg = r.betyg;
+    if (namn === null || txt === null || bil === null) return null;
+    if (typeof betyg !== "number" || betyg !== Math.floor(betyg) || betyg < 1 || betyg > 5) return null;
+    if (typeof r.datum !== "string" || !/^20\d\d-(0[1-9]|1[0-2])$/.test(r.datum)) return null;
+    return { namn: namn, bil: bil, betyg: betyg, text: txt, datum: r.datum };
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  var MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+
+  function show(list) {
+    box.textContent = "";
+    if (!list.length) {
+      box.appendChild(el("p", "empty", "Inga recensioner än. Har du varit kund hos oss får du gärna bli den första."));
+      return;
+    }
+    list.forEach(function (r) {
+      var card = el("article", "card review");
+      var stars = el("div", "stars", "★★★★★".slice(0, r.betyg) + "☆☆☆☆☆".slice(0, 5 - r.betyg));
+      stars.setAttribute("role", "img");
+      stars.setAttribute("aria-label", "Betyg " + r.betyg + " av 5");
+      card.appendChild(stars);
+      card.appendChild(el("p", "review-text", r.text));
+      var by = el("p", "review-by");
+      by.appendChild(el("strong", "", r.namn));
+      var parts = r.datum.split("-");
+      by.appendChild(document.createTextNode((r.bil ? " · " + r.bil : "") + " · " + MONTHS[parseInt(parts[1], 10) - 1] + " " + parts[0]));
+      card.appendChild(by);
+      box.appendChild(card);
+    });
+  }
+
+  fetch("recensioner.json", { cache: "no-cache", credentials: "omit" })
+    .then(function (res) { if (!res.ok) throw new Error("status " + res.status); return res.json(); })
+    .then(function (data) {
+      if (!Array.isArray(data)) throw new Error("fel format");
+      show(data.slice(0, MAX).map(valid).filter(Boolean));
+    })
+    .catch(function () {
+      box.textContent = "";
+      box.appendChild(el("p", "empty", "Recensionerna kunde inte läsas in just nu."));
+    });
+})();

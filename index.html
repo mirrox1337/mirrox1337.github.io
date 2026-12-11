@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mirrox Tuning – ECU-optimering i Karlstad</title>
 <meta name="description" content="ECU-optimering i Karlstad för diesel- och bensinmotorer. Stage 1 från 2 495 kr, Stage 2, Stage 3 och tilläggstjänster. Specialiserade på BMW.">
 <link rel="canonical" href="https://mirrox1337.github.io/">
@@ -262,6 +264,14 @@
   .more .button { border-color: #52525b; }
   .skip { position: absolute; left: 12px; top: -60px; z-index: 20; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
   .skip:focus { top: 12px; }
+
+  /* Recensioner */
+  .review { display: flex; flex-direction: column; }
+  .stars { color: #fbbf24; font-size: 20px; letter-spacing: 3px; margin-bottom: 10px; }
+  .review-text { color: var(--text) !important; overflow-wrap: anywhere; }
+  .review-by { margin: auto 0 0 !important; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; overflow-wrap: anywhere; }
+  .review-by strong { color: #fff; }
+  .empty { grid-column: 1 / -1; margin: 0; padding: 22px; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); text-align: center; }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -277,6 +287,7 @@
       <a href="#priser">Priser</a>
       <a href="#tillagg">Tillägg</a>
       <a href="#sa-gar-det-till">Så går det till</a>
+      <a href="#recensioner">Recensioner</a>
       <a href="#fragor">Frågor</a>
       <a class="nav-cta" href="#kontakt">Kontakt</a>
     </nav>
@@ -533,6 +544,14 @@
     </div>
   </section>
 
+  <section id="recensioner">
+    <div class="wrap">
+      <h2>Recensioner</h2>
+      <p class="lead">Recensionerna kommer från kunder och läggs in för hand efter att vi har kontrollerat att de är äkta.</p>
+      <div class="grid" id="recensioner-lista" aria-live="polite"><noscript><p class="empty">Recensionerna visas när JavaScript är påslaget.</p></noscript></div>
+      <p class="more"><a class="button ghost" href="https://wa.me/46736863747?text=Recension%20till%20Mirrox%20Tuning%0ANamn%3A%20%0ABil%3A%20%0ABetyg%20%281%E2%80%935%29%3A%20%0ARecension%3A%20" target="_blank" rel="noopener">Lämna en recension</a></p>
+    </div>
+  </section>
   <section id="fragor">
     <div class="wrap faq">
       <div class="faq-head">
@@ -591,6 +610,7 @@
       <a href="#tjanster">Tjänster</a>
       <a href="#priser">Priser</a>
       <a href="#tillagg">Tillägg</a>
+      <a href="#recensioner">Recensioner</a>
       <a href="#fragor">Frågor</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
@@ -600,43 +620,7 @@
 <a class="fab" href="https://wa.me/46736863747?s=p" target="_blank" rel="noopener" aria-label="Öppna chatt i WhatsApp">
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.450-.72-1.680-.8-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.960-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.220-1.460-1.370-1.700-.140-.250-.010-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.040s.880 2.370 1 2.530c.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.450-.590 1.650-1.160.200-.570.200-1.060.140-1.160-.060-.100-.220-.160-.470-.290z"/></svg>
 </a>
-<script>
-  (function () {
-    var bar = document.querySelector(".progress"), head = document.querySelector("header");
-    var links = [].slice.call(document.querySelectorAll("header nav a"));
-    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
-    function tick() {
-      var d = document.documentElement, max = d.scrollHeight - innerHeight;
-      bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
-      head.classList.toggle("scrolled", scrollY > 8);
-      var cur = -1;
-      secs.forEach(function (el, n) { if (el && el.getBoundingClientRect().top <= 120) cur = n; });
-      if (max > 0 && scrollY >= max - 2) cur = secs.length - 1;
-      links.forEach(function (a, n) { a.classList.toggle("active", n === cur); });
-    }
-    addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); tick();
-  })();
-  (function () {
-    var list = document.getElementById("tillagg-lista"), btn = document.getElementById("tillagg-knapp");
-    if (!list || !btn || list.children.length <= 8) return;
-    var extra = list.children.length - 8;
-    function set(open) {
-      list.classList.toggle("collapsed", !open);
-      btn.setAttribute("aria-expanded", open);
-      btn.textContent = open ? "Visa färre" : "Visa fler (" + extra + " till)";
-    }
-    btn.hidden = false; set(false);
-    btn.addEventListener("click", function () {
-      var open = btn.getAttribute("aria-expanded") !== "true";
-      set(open);
-      if (!open) document.getElementById("tillagg").scrollIntoView();
-    });
-  })();
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll("section h2, section .lead, .card, table, details").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
-  }
-</script>
+<script src="site.js" defer></script>
 
 </body>
 </html>
