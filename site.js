@@ -128,7 +128,9 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     a.addEventListener("click", function (e) {
       var want = a.getAttribute("data-tjanst"), sel = form.elements.tjanst, i;
       for (i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === want) {
+        // Jämför bara siffran, så att det fungerar oavsett om nivån
+        // skrivs "Stage 1" eller "Stag 1".
+        if (/\d/.test(want) && sel.options[i].value.replace(/\D/g, "") === want.replace(/\D/g, "")) {
           e.preventDefault();
           sel.selectedIndex = i;
           document.getElementById("kontakt").scrollIntoView();
