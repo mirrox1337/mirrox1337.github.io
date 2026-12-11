@@ -110,3 +110,45 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       box.appendChild(el("p", "empty", "Recensionerna kunde inte läsas in just nu."));
     });
 })();
+
+// Förfrågan: bygger ett WhatsApp-meddelande av formuläret. Inget skickas
+// härifrån; WhatsApp öppnas med texten ifylld och besökaren skickar själv.
+(function () {
+  var form = document.getElementById("forfragan");
+  if (!form) return;
+  var err = form.querySelector(".form-error");
+  form.hidden = false;
+
+  function clean(v, max) {
+    return String(v || "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202f\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  }
+  form.addEventListener("input", function (e) {
+    if (e.target && e.target.classList) e.target.classList.remove("bad");
+    err.hidden = true;
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var marke = clean(f.marke.value, 30), modell = clean(f.modell.value, 40), ar = clean(f.ar.value, 4);
+    var motor = clean(f.motor.value, 40), tjanst = clean(f.tjanst.value, 20), text = clean(f.text.value, 500);
+    var bad = [];
+    if (!marke) bad.push(f.marke);
+    if (!modell) bad.push(f.modell);
+    if (!/^(19|20)\d\d$/.test(ar)) bad.push(f.ar);
+    [f.marke, f.modell, f.ar].forEach(function (el) { el.classList.toggle("bad", bad.indexOf(el) !== -1); });
+    if (bad.length) {
+      err.textContent = "Fyll i märke, modell och årsmodell (fyra siffror).";
+      err.hidden = false;
+      bad[0].focus();
+      return;
+    }
+    err.hidden = true;
+    var lines = ["Hej! Jag vill ha en förfrågan.", "Bil: " + marke + " " + modell + " " + ar];
+    if (motor) lines.push("Motor: " + motor);
+    lines.push("Önskar: " + tjanst);
+    if (text) lines.push("Meddelande: " + text);
+    var url = "https://wa.me/46736863747?text=" + encodeURIComponent(lines.join("\n"));
+    var w = window.open(url, "_blank", "noopener");
+    if (!w) location.href = url;
+  });
+})();
