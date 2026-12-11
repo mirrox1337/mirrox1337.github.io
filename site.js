@@ -122,6 +122,26 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   function clean(v, max) {
     return String(v || "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202f\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
   }
+  // "Boka Stage N" leder till formuläret med tjänsten förvald.
+  // Utan JavaScript fungerar länkarna som vanliga WhatsApp-länkar.
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-tjanst]"), function (a) {
+    a.addEventListener("click", function (e) {
+      var want = a.getAttribute("data-tjanst"), sel = form.elements.tjanst, i;
+      for (i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === want) {
+          e.preventDefault();
+          sel.selectedIndex = i;
+          document.getElementById("kontakt").scrollIntoView();
+          form.classList.remove("flash");
+          void form.offsetWidth;
+          form.classList.add("flash");
+          form.elements.marke.focus({ preventScroll: true });
+          return;
+        }
+      }
+    });
+  });
+
   form.addEventListener("input", function (e) {
     if (e.target && e.target.classList) e.target.classList.remove("bad");
     err.hidden = true;

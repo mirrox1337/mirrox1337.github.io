@@ -440,6 +440,19 @@
   .js .ask:not([hidden]) + .plain-link .button { background: transparent; box-shadow: none; border: 1px solid var(--border); color: var(--text); font-size: 12.5px; padding: 9px 14px; }
   .cta-box { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
   @media (max-width: 820px) { .cta-box { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Nästa steg */
+  .next { list-style: none; margin: 26px 0 0; padding: 0; counter-reset: next; display: grid; gap: 18px; }
+  .next li { counter-increment: next; position: relative; padding-left: 46px; display: grid; gap: 3px; }
+  .next li::before { content: counter(next); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 4px; background: var(--accent); color: #fff; font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px; transform: skewX(-8deg); }
+  .next li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 37px; bottom: -14px; width: 2px; background: rgba(225,29,46,.3); }
+  .next strong { color: var(--text); font-size: 16px; }
+  .next span { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .ask[hidden] { display: none; }
+  .ask { border-radius: 6px; }
+  .ask.flash { animation: askflash 1.2s ease-out; }
+  @keyframes askflash { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 100% { box-shadow: 0 0 0 22px rgba(34,197,94,0); } }
+  @media (prefers-reduced-motion: reduce) { .ask.flash { animation: none; } }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -505,7 +518,7 @@
             <li>Körbarheten på dellast behålls</li>
             <li>Motorns skyddsfunktioner lämnas aktiva</li>
           </ul>
-          <div class="card-foot"><strong>från 2 495 kr</strong><a href="https://wa.me/46736863747?text=Hej%21%20Jag%20%C3%A4r%20intresserad%20av%20Stage%201.%0ABil%20%28m%C3%A4rke%2C%20modell%2C%20%C3%A5rsmodell%2C%20motor%29%3A%20" target="_blank" rel="noopener">Boka Stage 1 →</a></div>
+          <div class="card-foot"><strong>från 2 495 kr</strong><a href="https://wa.me/46736863747?text=Hej%21%20Jag%20%C3%A4r%20intresserad%20av%20Stage%201.%0ABil%20%28m%C3%A4rke%2C%20modell%2C%20%C3%A5rsmodell%2C%20motor%29%3A%20" data-tjanst="Stage 1" target="_blank" rel="noopener">Boka Stage 1 →</a></div>
         </div>
         <div class="card">
           <span class="tag">Stage 2</span>
@@ -515,7 +528,7 @@
             <li>Filen anpassas efter det som sitter på bilen</li>
             <li>Turbo, koppling och bränslesystem sätter gränsen</li>
           </ul>
-          <div class="card-foot"><strong>Pris på förfrågan</strong><a href="https://wa.me/46736863747?text=Hej%21%20Jag%20%C3%A4r%20intresserad%20av%20Stage%202.%0ABil%20%28m%C3%A4rke%2C%20modell%2C%20%C3%A5rsmodell%2C%20motor%29%3A%20" target="_blank" rel="noopener">Boka Stage 2 →</a></div>
+          <div class="card-foot"><strong>Pris på förfrågan</strong><a href="https://wa.me/46736863747?text=Hej%21%20Jag%20%C3%A4r%20intresserad%20av%20Stage%202.%0ABil%20%28m%C3%A4rke%2C%20modell%2C%20%C3%A5rsmodell%2C%20motor%29%3A%20" data-tjanst="Stage 2" target="_blank" rel="noopener">Boka Stage 2 →</a></div>
         </div>
         <div class="card">
           <span class="tag">Stage 3</span>
@@ -525,7 +538,7 @@
             <li>Grundkartorna byggs om för hårdvaran</li>
             <li>Pris efter omfattning</li>
           </ul>
-          <div class="card-foot"><strong>Offert</strong><a href="https://wa.me/46736863747?text=Hej%21%20Jag%20%C3%A4r%20intresserad%20av%20Stage%203.%0ABil%20%28m%C3%A4rke%2C%20modell%2C%20%C3%A5rsmodell%2C%20motor%29%3A%20" target="_blank" rel="noopener">Boka Stage 3 →</a></div>
+          <div class="card-foot"><strong>Offert</strong><a href="https://wa.me/46736863747?text=Hej%21%20Jag%20%C3%A4r%20intresserad%20av%20Stage%203.%0ABil%20%28m%C3%A4rke%2C%20modell%2C%20%C3%A5rsmodell%2C%20motor%29%3A%20" data-tjanst="Stage 3" target="_blank" rel="noopener">Boka Stage 3 →</a></div>
         </div>
       </div>
     </div>
@@ -761,13 +774,12 @@
     <div class="wrap cta-box">
       <div class="cta-text">
         <h2>Kontakt</h2>
-        <p class="lead">Skriv till oss på WhatsApp så får du besked om vad som går att göra på din bil. Ta med:</p>
-        <ul class="checklist">
-          <li>Märke och modell</li>
-          <li>Årsmodell</li>
-          <li>Motor</li>
-          <li>Vad du vill ha gjort</li>
-        </ul>
+        <p class="lead">Skicka en förfrågan på WhatsApp så får du besked om vad som går att göra på din bil.</p>
+        <ol class="next">
+          <li><strong>Skicka din förfrågan</strong><span>Märke, modell, årsmodell och motor räcker för att komma igång.</span></li>
+          <li><strong>Du får besked</strong><span>Vad som går att göra på din bil och vad det kostar.</span></li>
+          <li><strong>Vi bokar en tid</strong><span>Vi hittar en tid som passar dig.</span></li>
+        </ol>
       </div>
       <div class="card contact">
         <span class="tag">WhatsApp</span>
