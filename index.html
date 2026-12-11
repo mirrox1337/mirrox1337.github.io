@@ -28,6 +28,8 @@
   header .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; flex-wrap: wrap; }
   .brand { font-size: 19px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 0.2px; }
   .brand span { color: var(--accent); }
+  .brand { display: inline-flex; align-items: center; white-space: pre; }
+  .brand img { display: block; margin-right: 10px; }
   nav { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; }
   nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
   nav a:hover { color: #fff; }
@@ -86,12 +88,13 @@
     th, td { padding: 12px; }
   }
 </style>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">Mirrox <span>Tuning</span></a>
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="32" height="32">Mirrox <span>Tuning</span></a>
     <nav>
       <a href="#tjanster">Tjänster</a>
       <a href="#tillagg">Tillägg</a>
