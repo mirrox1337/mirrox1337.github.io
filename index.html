@@ -199,6 +199,9 @@
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, border-color .15s, box-shadow .15s; }
   .reveal.in { opacity: 1; transform: none; }
   @media (max-width: 600px) { footer nav { margin-left: 0; width: auto; flex-wrap: wrap; overflow: visible; } }
+  #tillagg-lista.collapsed > :nth-child(n+9) { display: none; }
+  .more { margin: 22px 0 0; text-align: center; }
+  .more .button { margin: 0; cursor: pointer; font: inherit; font-weight: 600; }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -289,7 +292,7 @@
     <div class="wrap">
       <h2>Tilläggstjänster</h2>
       <p class="lead">Kan göras tillsammans med en optimering eller separat. Vilka som går att göra beror på bilens styrdon och mjukvaruversion.</p>
-      <div class="grid">
+      <div class="grid" id="tillagg-lista">
         <div class="card small">
           <h3>Start/stopp off</h3>
           <p>Motorn stängs inte längre av automatiskt vid stillastående.</p>
@@ -399,6 +402,7 @@
   <p>Borttagning av alla funktioner för momentövervakning och tillhörande felkoder.</p>
 </div>
       </div>
+      <p class="more"><button type="button" class="button ghost" id="tillagg-knapp" aria-controls="tillagg-lista" aria-expanded="false" hidden>Visa fler</button></p>
     </div>
   </section>
 
@@ -525,6 +529,22 @@
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.450-.72-1.680-.8-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.960-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.220-1.460-1.370-1.700-.140-.250-.010-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.040s.880 2.370 1 2.530c.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.450-.590 1.650-1.160.200-.570.200-1.060.140-1.160-.060-.100-.220-.160-.470-.290z"/></svg>
 </a>
 <script>
+  (function () {
+    var list = document.getElementById("tillagg-lista"), btn = document.getElementById("tillagg-knapp");
+    if (!list || !btn || list.children.length <= 8) return;
+    var extra = list.children.length - 8;
+    function set(open) {
+      list.classList.toggle("collapsed", !open);
+      btn.setAttribute("aria-expanded", open);
+      btn.textContent = open ? "Visa färre" : "Visa fler (" + extra + " till)";
+    }
+    btn.hidden = false; set(false);
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      set(open);
+      if (!open) document.getElementById("tillagg").scrollIntoView();
+    });
+  })();
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     document.querySelectorAll("section h2, section .lead, .card, table, details").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
