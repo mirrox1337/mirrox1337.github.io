@@ -172,3 +172,13 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     if (!w) location.href = url;
   });
 })();
+
+// Den flytande WhatsApp-knappen göms när kontaktdelen syns, så att den
+// inte ligger över formuläret.
+(function () {
+  var fab = document.querySelector(".fab"), k = document.getElementById("kontakt");
+  if (!fab || !k || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (es) {
+    fab.classList.toggle("away", es[0].isIntersecting);
+  }, { threshold: 0.15 }).observe(k);
+})();
