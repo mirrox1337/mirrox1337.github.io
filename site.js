@@ -182,3 +182,80 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     fab.classList.toggle("away", es[0].isIntersecting);
   }, { threshold: 0.15 }).observe(k);
 })();
+
+// Effekttabell. Siffrorna i effekt.json skrivs bara av sidans ägare. Varje
+// post kontrolleras, text sätts med textContent, och delen visas inte alls
+// om listan är tom eller inte går att läsa.
+(function () {
+  var box = document.getElementById("effekt"), sel = document.getElementById("effekt-val"), body = document.getElementById("effekt-rader");
+  if (!box || !sel || !body || !window.fetch) return;
+  var MAX = 200;
+
+  function text(v, max) {
+    if (typeof v !== "string") return null;
+    v = v.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202f\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
+    return v.length >= 1 && v.length <= max ? v : null;
+  }
+  function num(v) { return typeof v === "number" && v === Math.floor(v) && v >= 20 && v <= 2000 ? v : null; }
+  function level(o, base) {
+    if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+    var hk = num(o.hk), nm = num(o.nm);
+    if (hk === null || nm === null) return null;
+    if (base && (hk < base.hk || nm < base.nm)) return null;
+    return { hk: hk, nm: nm };
+  }
+  function valid(r) {
+    if (!r || typeof r !== "object" || Array.isArray(r)) return null;
+    var bil = text(r.bil, 60), orig = level(r.original), s1 = level(r.stage1, orig);
+    if (bil === null || !orig || !s1) return null;
+    var s2 = r.stage2 === undefined ? undefined : level(r.stage2, s1);
+    if (s2 === null) return null;
+    return { bil: bil, original: orig, stage1: s1, stage2: s2 };
+  }
+  function cell(value, unit, base) {
+    var td = document.createElement("td");
+    td.textContent = value + " " + unit;
+    if (typeof base === "number") {
+      var d = document.createElement("small");
+      d.textContent = "+" + (value - base) + " " + unit;
+      td.appendChild(d);
+    }
+    return td;
+  }
+  function row(name, lv, base, cls) {
+    var tr = document.createElement("tr"), th = document.createElement("th");
+    if (cls) tr.className = cls;
+    th.scope = "row";
+    th.textContent = name;
+    tr.appendChild(th);
+    tr.appendChild(cell(lv.hk, "hk", base && base.hk));
+    tr.appendChild(cell(lv.nm, "Nm", base && base.nm));
+    return tr;
+  }
+  function show(list, i) {
+    var c = list[i];
+    if (!c) return;
+    body.textContent = "";
+    body.appendChild(row("Original", c.original, null, "orig"));
+    body.appendChild(row("Stage 1", c.stage1, c.original));
+    if (c.stage2) body.appendChild(row("Stage 2", c.stage2, c.original));
+  }
+
+  fetch("effekt.json", { cache: "no-cache", credentials: "omit" })
+    .then(function (res) { if (!res.ok) throw new Error("status " + res.status); return res.json(); })
+    .then(function (data) {
+      if (!Array.isArray(data)) return;
+      var list = data.slice(0, MAX).map(valid).filter(Boolean);
+      if (!list.length) return;
+      list.forEach(function (c, i) {
+        var o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = c.bil;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", function () { show(list, parseInt(sel.value, 10)); });
+      show(list, 0);
+      box.hidden = false;
+    })
+    .catch(function () {});
+})();
