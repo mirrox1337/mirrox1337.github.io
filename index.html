@@ -363,6 +363,26 @@
   .empty::before { content: "★★★★★"; display: block; margin-bottom: 8px; color: #3f3f46; font-size: 24px; letter-spacing: 6px; }
   #recensioner .lead { max-width: 40em; }
   .gauge .needle path { stroke: #f87171; }
+
+  /* Mobil, finputs 8 */
+  @media (max-width: 600px) {
+    #tillagg-lista.collapsed > :nth-child(n+5) { display: none; }
+    #priser table, #priser tbody, #priser tr, #priser td { display: block; }
+    #priser thead { display: none; }
+    #priser tr { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    #priser tr:last-child { border-bottom: 0; }
+    #priser td { padding: 0; border: 0; }
+    #priser td.price { text-align: left; margin-top: 8px; white-space: normal; }
+    .steps .card { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+    .steps .card::before { margin-bottom: 0; }
+    .steps .card h3 { margin: 0; }
+    .steps .card p { grid-column: 1 / -1; margin: 12px 0 0; }
+    .hero { padding-bottom: 40px; }
+    .facts { margin-top: 32px; gap: 10px; }
+    .facts li { padding: 11px 14px; }
+    .card-foot a { padding: 12px 14px; }
+    section { padding: 48px 0; }
+  }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>

@@ -26,13 +26,15 @@ document.documentElement.classList.add("js");
 (function () {
   var list = document.getElementById("tillagg-lista"), btn = document.getElementById("tillagg-knapp");
   if (!list || !btn || list.children.length <= 8) return;
-  var extra = list.children.length - 8;
+  var small = window.matchMedia ? matchMedia("(max-width: 600px)") : { matches: false };
+  function extra() { return list.children.length - (small.matches ? 4 : 8); }
   function set(open) {
     list.classList.toggle("collapsed", !open);
     btn.setAttribute("aria-expanded", open);
-    btn.textContent = open ? "Visa färre" : "Visa fler (" + extra + " till)";
+    btn.textContent = open ? "Visa färre" : "Visa fler (" + extra() + " till)";
   }
   btn.hidden = false; set(false);
+  if (small.addEventListener) small.addEventListener("change", function () { set(btn.getAttribute("aria-expanded") === "true"); });
   btn.addEventListener("click", function () {
     var open = btn.getAttribute("aria-expanded") !== "true";
     set(open);
