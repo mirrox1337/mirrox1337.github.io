@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  Mirrox Tuning - startsida.
+
+  ATT FYLLA I: allt som är gulmarkerat på sidan (class="todo") är
+  platshållare. Sök efter "todo" i den här filen:
+    - priserna i prislistan
+    - orten i sidfoten
+  Ta bort class="todo" när värdet är ifyllt, så försvinner markeringen.
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirrox Tuning – ECU-optimering</title>
+<meta name="description" content="ECU-optimering för diesel- och bensinmotorer: Stage 1, Stage 2 och anpassade filer. Se vad som ingår och vad det kostar.">
+<style>
+  :root {
+    --bg: #18181b; --panel: #27272a; --border: #3f3f46;
+    --text: #e4e4e7; --muted: #a1a1aa; --accent: #3b82f6; --accent-soft: #1e3a8a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: rgba(24, 24, 27, 0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+  header .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; flex-wrap: wrap; }
+  .brand { font-size: 19px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 0.2px; }
+  .brand span { color: var(--accent); }
+  nav { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: #fff; }
+
+  .hero { padding: 84px 0 72px; border-bottom: 1px solid var(--border); background: radial-gradient(900px 380px at 15% 0%, rgba(59, 130, 246, 0.16), transparent 70%); }
+  .hero h1 { margin: 0 0 16px; font-size: clamp(32px, 6vw, 52px); line-height: 1.12; color: #fff; max-width: 15em; }
+  .hero p { margin: 0 0 28px; max-width: 38em; color: var(--muted); font-size: 18px; }
+  .button { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .button.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); margin-left: 10px; }
+  .button:hover { filter: brightness(1.1); }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  h2 { margin: 0 0 8px; font-size: 28px; color: #fff; }
+  .lead { margin: 0 0 32px; color: var(--muted); max-width: 44em; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; color: #fff; }
+  .card p { margin: 0 0 12px; color: var(--muted); }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card li { margin: 4px 0; }
+  .tag { display: inline-block; margin-bottom: 10px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: #bfdbfe; font-size: 13px; font-weight: 600; }
+
+  .steps { counter-reset: step; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .steps .card::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 10px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  tr:last-child td { border-bottom: 0; }
+  td.price { white-space: nowrap; font-weight: 700; color: #fff; text-align: right; }
+  th.price { text-align: right; }
+  td small { display: block; color: var(--muted); }
+  .note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+
+  /* Platshållare som ska fyllas i. */
+  .todo { background: #facc15; color: #18181b; padding: 0 5px; border-radius: 4px; font-weight: 700; }
+
+  details { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: #fff; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+
+  @media (max-width: 600px) {
+    nav { margin-left: 0; gap: 14px; padding-bottom: 10px; }
+    .hero { padding: 56px 0 48px; }
+    .button.ghost { margin: 10px 0 0; }
+    th, td { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Mirrox <span>Tuning</span></a>
+    <nav>
+      <a href="#tjanster">Tjänster</a>
+      <a href="#sa-gar-det-till">Så går det till</a>
+      <a href="#priser">Priser</a>
+      <a href="#fragor">Frågor</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>ECU-optimering anpassad efter din bil</h1>
+      <p>Mer vridmoment och bättre gasrespons genom omprogrammering av motorstyrdonet. Varje fil byggs utifrån bilens egen originalfil och kontrolleras med loggning – inga färdiga standardfiler.</p>
+      <a class="button" href="#priser">Se priser</a>
+      <a class="button ghost" href="#tjanster">Vad som ingår</a>
+    </div>
+  </div>
+
+  <section id="tjanster">
+    <div class="wrap">
+      <h2>Tjänster</h2>
+      <p class="lead">Tre nivåer, beroende på hur bilen är utrustad. Siffrorna är typiska intervall för turbomotorer – vad just din bil klarar beror på motor, skick och bränsle.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Stage 1</span>
+          <h3>Originalbil</h3>
+          <p>För bilar med originalhårdvara i gott skick.</p>
+          <ul>
+            <li>Typiskt +20–30 % effekt på turbodiesel</li>
+            <li>Typiskt +15–30 % på turbobensin</li>
+            <li>Körbarheten på dellast behålls</li>
+            <li>Motorns skyddsfunktioner lämnas aktiva</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Stage 2</span>
+          <h3>Uppgraderad hårdvara</h3>
+          <p>För bilar med större intercooler och friare avgassystem.</p>
+          <ul>
+            <li>Filen anpassas efter det som sitter på bilen</li>
+            <li>Turbo, koppling och bränslesystem sätter gränsen</li>
+            <li>Loggning före och efter ingår</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Stage 3</span>
+          <h3>Specialbygge</h3>
+          <p>Större turbo, spridare eller pump. Görs enbart efter genomgång av bygget.</p>
+          <ul>
+            <li>Grundkartorna byggs om för hårdvaran</li>
+            <li>Stegvis justering med loggning</li>
+            <li>Pris efter omfattning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sa-gar-det-till">
+    <div class="wrap">
+      <h2>Så går det till</h2>
+      <p class="lead">Samma arbetsgång oavsett nivå.</p>
+      <div class="steps">
+        <div class="card">
+          <h3>Kontroll</h3>
+          <p>Felkoder läses ut och bilens skick gås igenom. En motor med fel optimeras inte förrän felet är åtgärdat.</p>
+        </div>
+        <div class="card">
+          <h3>Utläsning</h3>
+          <p>Originalfilen läses ut ur styrdonet och sparas, så att bilen alltid kan återställas.</p>
+        </div>
+        <div class="card">
+          <h3>Anpassning</h3>
+          <p>Kartorna för moment, bränsle, laddtryck och tändning eller insprutning justeras för just den här motorn.</p>
+        </div>
+        <div class="card">
+          <h3>Loggning</h3>
+          <p>Bilen provkörs och loggas. Begärt och verkligt laddtryck, bränsletryck och temperaturer jämförs innan filen är klar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="priser">
+    <div class="wrap">
+      <h2>Priser</h2>
+      <p class="lead">Priserna gäller per bil.</p>
+      <table>
+        <thead>
+          <tr><th>Tjänst</th><th class="price">Pris</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stage 1 – diesel<small>Utläsning, anpassad fil, loggning och sparad originalfil</small></td>
+            <td class="price">från <span class="todo">0 000 kr</span></td>
+          </tr>
+          <tr>
+            <td>Stage 1 – bensin<small>Utläsning, anpassad fil, loggning och sparad originalfil</small></td>
+            <td class="price">från <span class="todo">0 000 kr</span></td>
+          </tr>
+          <tr>
+            <td>Stage 2<small>Kräver uppgraderad hårdvara. Loggning före och efter</small></td>
+            <td class="price">från <span class="todo">0 000 kr</span></td>
+          </tr>
+          <tr>
+            <td>Stage 3 / specialbygge<small>Pris sätts efter genomgång av bygget</small></td>
+            <td class="price">offert</td>
+          </tr>
+          <tr>
+            <td>Återställning till original<small>För bilar som optimerats här</small></td>
+            <td class="price"><span class="todo">0 000 kr</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">Priset kan variera med styrdonstyp, eftersom vissa styrdon måste öppnas eller läsas på bänk.</p>
+    </div>
+  </section>
+
+  <section id="fragor">
+    <div class="wrap">
+      <h2>Vanliga frågor</h2>
+      <p class="lead">Det som är bra att veta innan du bestämmer dig.</p>
+      <details>
+        <summary>Hur mycket starkare blir bilen?</summary>
+        <p>Det beror på motorn. Turbomotorer svarar bäst – intervallen under Tjänster är typiska värden, inte ett löfte för en enskild bil. Sugmotorer ger betydligt mindre.</p>
+      </details>
+      <details>
+        <summary>Går det att återställa bilen?</summary>
+        <p>Ja. Originalfilen sparas vid utläsningen och kan skrivas tillbaka.</p>
+      </details>
+      <details>
+        <summary>Påverkas garanti och försäkring?</summary>
+        <p>Det kan de göra. En optimering är en ändring av bilen: tillverkarens garanti kan upphöra att gälla för berörda delar, och försäkringsbolaget ska informeras. Det är du som ägare som ansvarar för att bilen uppfyller gällande regler efter ändringen.</p>
+      </details>
+      <details>
+        <summary>Sliter det på motorn?</summary>
+        <p>Högre effekt ger högre belastning på motor, turbo, koppling och växellåda. Därför hålls nivån inom det hårdvaran är gjord för, och skydden mot överhettning och knack lämnas aktiva. En bil i dåligt skick ska lagas först.</p>
+      </details>
+      <details>
+        <summary>Vilka bilar och styrdon fungerar?</summary>
+        <p>Främst bilar med Bosch-styrdon, till exempel EDC16 och EDC17 på diesel samt ME7 och MED17 på bensin. Vad som går att göra på en viss bil avgörs av styrdonet och mjukvaruversionen.</p>
+      </details>
+      <details>
+        <summary>Tar ni bort partikelfilter, EGR eller felkoder?</summary>
+        <p>Nej. Avgasreningen och dess övervakning lämnas som de är.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Mirrox Tuning · <span class="todo">Ort</span></span>
+    <span>Egna filer? Prova <a href="/ecutool/">kartredigeraren i webbläsaren</a>.</span>
+  </div>
+</footer>
+
+</body>
+</html>
