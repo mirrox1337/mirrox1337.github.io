@@ -164,6 +164,41 @@
     h2 { font-size: 26px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* Finputs 2 */
+  .nav-cta { color: #fff !important; background: var(--accent); padding: 7px 16px !important; border-radius: 999px; border-bottom: 0 !important; font-weight: 600; }
+  .nav-cta:hover { filter: brightness(1.1); }
+  .hero-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; }
+  .gauge { width: 300px; height: 300px; filter: drop-shadow(0 20px 50px rgba(59,130,246,.25)); }
+  .gauge .needle { transform-origin: 160px 160px; transform: rotate(75deg); animation: rev 2.2s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rev { from { transform: rotate(-135deg); } 70% { transform: rotate(84deg); } to { transform: rotate(75deg); } }
+  @media (max-width: 900px) { .hero-cols { grid-template-columns: minmax(0, 1fr); } .gauge { display: none; } }
+
+  #tjanster .card { display: flex; flex-direction: column; }
+  #tjanster .card .tag { align-self: flex-start; }
+  .card-foot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  #tjanster .card ul { margin-bottom: 18px; }
+  .card-foot strong { color: #fff; font-size: 19px; }
+  .card-foot a { font-weight: 600; text-decoration: none; }
+  .card-foot a:hover { text-decoration: underline; }
+
+  #tillagg .grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+
+  @media (min-width: 760px) {
+    .steps .card:not(:last-child)::after { content: ""; position: absolute; top: 40px; left: 74px; right: -19px; height: 2px; background: linear-gradient(90deg, rgba(59,130,246,.6), rgba(59,130,246,.1)); }
+  }
+
+  footer .wrap { align-items: flex-start; }
+  footer p { margin: 8px 0 0; }
+  footer nav { margin-left: auto; }
+  footer .legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; }
+
+  .fab { position: fixed; right: 18px; bottom: 18px; z-index: 6; width: 56px; height: 56px; border-radius: 50%; background: #22c55e; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,.45); transition: transform .15s; }
+  .fab:hover { transform: scale(1.06); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, border-color .15s, box-shadow .15s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (max-width: 600px) { footer nav { margin-left: 0; width: auto; flex-wrap: wrap; overflow: visible; } }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -178,14 +213,15 @@
       <a href="#sa-gar-det-till">Så går det till</a>
       <a href="#priser">Priser</a>
       <a href="#fragor">Frågor</a>
-      <a href="#kontakt">Kontakt</a>
+      <a class="nav-cta" href="#kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap hero-cols">
+      <div>
       <h1>ECU-optimering <span>för din bil</span></h1>
       <p>Mer vridmoment och bättre gasrespons genom omprogrammering av motorstyrdonet. Vi använder färdiga filer för din bils motor och styrdon, och originalfilen sparas så att bilen alltid kan återställas.</p>
       <a class="button" href="#priser">Se priser</a>
@@ -195,6 +231,16 @@
         <li><strong>Original sparas</strong>Bilen kan återställas</li>
         <li><strong>Kontroll först</strong>Felkoder läses ut innan något ändras</li>
       </ul>
+      </div>
+      <svg class="gauge" viewBox="0 0 320 320" aria-hidden="true">
+        <defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>
+        <circle cx="160" cy="160" r="150" fill="#1f1f23" stroke="#3f3f46"/>
+        <path d="M64.6 255.4A135 135 0 1 1 255.4 255.4" fill="none" stroke="#3f3f46" stroke-width="14" stroke-linecap="round"/>
+        <path d="M64.6 255.4A135 135 0 1 1 276.9 92.5" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"/>
+        <g stroke="#71717a" stroke-width="3" stroke-linecap="round"><path d="M83.6 236.4L92.1 227.9"/><path d="M54.1 181.1L65.8 178.7"/><path d="M60.2 118.7L71.3 123.3"/><path d="M100.0 70.2L106.7 80.2"/><path d="M160.0 52.0L160.0 64.0"/><path d="M220.0 70.2L213.3 80.2"/><path d="M259.8 118.7L248.7 123.3"/><path d="M265.9 181.1L254.2 178.7"/><path d="M236.4 236.4L227.9 227.9"/></g>
+        <g class="needle"><path d="M160 160L160 52" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+        <circle cx="160" cy="160" r="13" fill="#3b82f6"/><circle cx="160" cy="160" r="5" fill="#18181b"/>
+      </svg>
     </div>
   </div>
 
@@ -213,6 +259,7 @@
             <li>Körbarheten på dellast behålls</li>
             <li>Motorns skyddsfunktioner lämnas aktiva</li>
           </ul>
+          <div class="card-foot"><strong>från 2 495 kr</strong><a href="#kontakt">Boka Stage 1 →</a></div>
         </div>
         <div class="card">
           <span class="tag">Stage 2</span>
@@ -222,6 +269,7 @@
             <li>Filen anpassas efter det som sitter på bilen</li>
             <li>Turbo, koppling och bränslesystem sätter gränsen</li>
           </ul>
+          <div class="card-foot"><strong>Pris på förfrågan</strong><a href="#kontakt">Boka Stage 2 →</a></div>
         </div>
         <div class="card">
           <span class="tag">Stage 3</span>
@@ -231,6 +279,7 @@
             <li>Grundkartorna byggs om för hårdvaran</li>
             <li>Pris efter omfattning</li>
           </ul>
+          <div class="card-foot"><strong>Offert</strong><a href="#kontakt">Boka Stage 3 →</a></div>
         </div>
       </div>
     </div>
@@ -458,9 +507,29 @@
 
 <footer>
   <div class="wrap">
-    <span>© Mirrox Tuning · Karlstad, Värmland</span>
+    <div>
+      <a class="brand" href="#top"><img src="logo.svg" alt="" width="28" height="28">Mirrox <span>Tuning</span></a>
+      <p>ECU-optimering i Karlstad, Värmland.</p>
+    </div>
+    <nav aria-label="Sidfot">
+      <a href="#tjanster">Tjänster</a>
+      <a href="#tillagg">Tillägg</a>
+      <a href="#priser">Priser</a>
+      <a href="#fragor">Frågor</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
   </div>
+  <div class="wrap legal">© Mirrox Tuning</div>
 </footer>
+<a class="fab" href="https://wa.me/46736863747?s=p" target="_blank" rel="noopener" aria-label="Öppna chatt i WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.450-.72-1.680-.8-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.960-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.220-1.460-1.370-1.700-.140-.250-.010-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.040s.880 2.370 1 2.530c.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.450-.590 1.650-1.160.200-.570.200-1.060.140-1.160-.060-.100-.220-.160-.470-.290z"/></svg>
+</a>
+<script>
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("section h2, section .lead, .card, table, details").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+</script>
 
 </body>
 </html>
