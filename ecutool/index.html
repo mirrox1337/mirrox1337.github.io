@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ecutool - map editor</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #18181b; color: #a1a1aa; font: 15px system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; outline: none; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<canvas id="ecutool"></canvas>
+<div id="loading">Loading the map editor…</div>
+<noscript>The map editor needs JavaScript and WebAssembly.</noscript>
+<script type="module">
+  import init from "./ecutool.js";
+  init().catch((e) => {
+    document.getElementById("loading").textContent = "The editor could not start: " + e;
+  });
+</script>
+</body>
+</html>
