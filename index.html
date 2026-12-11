@@ -288,6 +288,38 @@
   .card.small.ic-key::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2360a5fa' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l8-8M16 7l3 3M14 9l2 2'/%3E%3C/svg%3E"); }
   .card.small { padding-left: 62px; }
   .card.small::before { width: 34px; height: 34px; top: 15px; left: 15px; border-radius: 9px; background-size: 20px; }
+
+  /* Mobilmeny */
+  .menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: transparent; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .menu-btn span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s, opacity .2s; }
+  @media (max-width: 760px) {
+    .js .menu-btn { display: flex; }
+    .js header .wrap { flex-wrap: wrap; }
+    .js header nav { display: none; width: 100%; flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0; padding: 4px 0 14px; overflow: visible; }
+    .js header.open nav { display: flex; }
+    .js header nav a { padding: 13px 4px; font-size: 17px; border-bottom: 1px solid var(--border); }
+    .js header nav a.active { border-color: var(--border); color: var(--accent); }
+    .js header nav a.nav-cta { margin-top: 14px; padding: 13px 16px !important; text-align: center; border-radius: 10px; }
+    .js header.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .js header.open .menu-btn span:nth-child(2) { opacity: 0; }
+    .js header.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .js header.open { background: #18181b; }
+  }
+
+  /* Finputs 5 */
+  .card { background-clip: padding-box; }
+  .grid .card:hover, .steps .card:hover { border-color: rgba(59,130,246,.55); }
+  .steps .card { transition: transform .15s, border-color .15s; }
+  .steps .card:hover { transform: translateY(-2px); }
+  details[open] p { animation: drop .25s ease; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+  section + section, .hero + section { border-top: 0; }
+  section { border-bottom: 0; position: relative; }
+  section::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent); }
+  .hero { border-bottom: 0; }
+  .button, .nav-cta, .card-foot a, .more .button { -webkit-tap-highlight-color: transparent; }
+  .button:active { transform: translateY(1px); }
+  @media (prefers-reduced-motion: reduce) { details[open] p { animation: none; } }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -298,7 +330,8 @@
   <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#top"><img src="logo.svg" alt="" width="32" height="32">Mirrox <span>Tuning</span></a>
-    <nav>
+    <button type="button" class="menu-btn" aria-label="Meny" aria-expanded="false" aria-controls="meny"><span></span><span></span><span></span></button>
+    <nav id="meny">
       <a href="#tjanster">Tjänster</a>
       <a href="#priser">Priser</a>
       <a href="#tillagg">Tillägg</a>

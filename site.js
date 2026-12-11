@@ -1,4 +1,13 @@
 "use strict";
+document.documentElement.classList.add("js");
+(function () {
+  var head = document.querySelector("header"), btn = document.querySelector(".menu-btn"), nav = document.getElementById("meny");
+  if (!head || !btn || !nav) return;
+  function set(open) { head.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); }
+  btn.addEventListener("click", function () { set(!head.classList.contains("open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+})();
 (function () {
   var bar = document.querySelector(".progress"), head = document.querySelector("header");
   var links = [].slice.call(document.querySelectorAll("header nav a"));
