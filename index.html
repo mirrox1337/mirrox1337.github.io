@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mirrox Tuning – ECU-optimering i Karlstad</title>
 <meta name="description" content="ECU-optimering i Karlstad för diesel- och bensinmotorer. Stage 1 från 2 495 kr, Stage 2, Stage 3 och tilläggstjänster. Specialiserade på BMW.">
@@ -22,6 +22,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"Mirrox Tuning","url":"https://mirrox1337.github.io/","logo":"https://mirrox1337.github.io/logo.svg","image":"https://mirrox1337.github.io/images/delning.png","description":"ECU-optimering för diesel- och bensinmotorer.","address":{"@type":"PostalAddress","addressLocality":"Karlstad","addressRegion":"Värmland","addressCountry":"SE"},"areaServed":"Värmland"}
 </script>
+<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root {
     --bg: #18181b; --panel: #27272a; --border: #3f3f46;
@@ -320,6 +321,27 @@
   .button, .nav-cta, .card-foot a, .more .button { -webkit-tap-highlight-color: transparent; }
   .button:active { transform: translateY(1px); }
   @media (prefers-reduced-motion: reduce) { details[open] p { animation: none; } }
+
+  /* Typsnitt och finputs 6 */
+  @font-face { font-family: "Sora"; src: url("fonts/sora.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+  h1, h2, h3, .brand, .button, .nav-cta, .tag, .card-foot strong, td.price, .facts strong, summary, th { font-family: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .hero h1 { font-weight: 700; letter-spacing: -1.5px; line-height: 1.08; }
+  h2 { font-weight: 700; letter-spacing: -.6px; font-size: 34px; }
+  h3 { font-weight: 600; letter-spacing: -.2px; }
+  .card.small h3 { font-size: 15.5px; }
+  .brand { letter-spacing: -.3px; }
+  summary { font-weight: 600; }
+  th { letter-spacing: 1px; }
+  .hero p { font-size: 19px; line-height: 1.65; }
+  .gauge { position: relative; }
+  .hero-cols::after { content: ""; position: absolute; right: -60px; top: 50%; width: 420px; height: 420px; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,.22), transparent 65%); pointer-events: none; z-index: -1; }
+  .hero-cols { position: relative; }
+  .tag { letter-spacing: .4px; text-transform: uppercase; font-size: 11.5px; padding: 3px 10px; }
+  .card-foot strong { font-size: 20px; letter-spacing: -.3px; }
+  .card-foot { flex-direction: column; align-items: stretch; gap: 12px; }
+  .card-foot a { text-align: center; padding: 10px 14px; border-radius: 10px; }
+  #priser tbody tr:nth-child(-n+2) td.price { font-size: 19px; }
+  @media (max-width: 600px) { h2 { font-size: 27px; } .hero p { font-size: 17px; } }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
