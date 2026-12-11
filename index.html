@@ -37,6 +37,12 @@
   .hero { padding: 84px 0 72px; border-bottom: 1px solid var(--border); background: radial-gradient(900px 380px at 15% 0%, rgba(59, 130, 246, 0.16), transparent 70%); }
   .hero h1 { margin: 0 0 16px; font-size: clamp(32px, 6vw, 52px); line-height: 1.12; color: #fff; max-width: 15em; }
   .hero p { margin: 0 0 28px; max-width: 38em; color: var(--muted); font-size: 18px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: center; }
+  figure { margin: 0; }
+  figure img { display: block; max-width: 100%; height: auto; }
+  figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .shot { margin-top: 28px; }
+  .shot img { border: 1px solid var(--border); border-radius: 12px; }
   .button { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
   .button.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); margin-left: 10px; }
   .button:hover { filter: brightness(1.1); }
@@ -81,9 +87,11 @@
   footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
 
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 600px) {
     nav { margin-left: 0; gap: 14px; padding-bottom: 10px; }
     .hero { padding: 56px 0 48px; }
+    .hero-art { max-width: 420px; }
     .button.ghost { margin: 10px 0 0; }
     th, td { padding: 12px; }
   }
@@ -108,11 +116,17 @@
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div>
       <h1>ECU-optimering anpassad efter din bil</h1>
       <p>Mer vridmoment och bättre gasrespons genom omprogrammering av motorstyrdonet. Varje fil byggs utifrån bilens egen originalfil och kontrolleras med loggning – inga färdiga standardfiler.</p>
       <a class="button" href="#priser">Se priser</a>
       <a class="button ghost" href="#tjanster">Vad som ingår</a>
+      </div>
+      <figure class="hero-art">
+        <img src="images/kurva.svg" alt="Illustration av en vridmomentkurva före och efter optimering" width="440" height="300">
+        <figcaption>Illustration – inte uppmätta värden</figcaption>
+      </figure>
     </div>
   </div>
 
@@ -247,6 +261,10 @@
           <p>Bilen provkörs och loggas. Begärt och verkligt laddtryck, bränsletryck och temperaturer jämförs innan filen är klar.</p>
         </div>
       </div>
+      <figure class="shot">
+        <img src="images/kartredigerare.png" alt="Skärmbild av kartredigeraren med en tabell och en 3D-graf över en karta" width="1280" height="674" loading="lazy">
+        <figcaption>Varje karta gås igenom i <a href="/ecutool/">kartredigeraren</a> – värdena syns som tabell och som graf.</figcaption>
+      </figure>
     </div>
   </section>
 
