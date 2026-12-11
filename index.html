@@ -48,6 +48,9 @@
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
   .card h3 { margin: 0 0 6px; font-size: 19px; color: #fff; }
   .card p { margin: 0 0 12px; color: var(--muted); }
+  .card.small { padding: 16px 18px; }
+  .card.small h3 { font-size: 16px; }
+  .card.small p { margin: 0; font-size: 15px; }
   .card ul { margin: 0; padding-left: 18px; }
   .card li { margin: 4px 0; }
   .tag { display: inline-block; margin-bottom: 10px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: #bfdbfe; font-size: 13px; font-weight: 600; }
@@ -89,6 +92,7 @@
     <a class="brand" href="#top">Mirrox <span>Tuning</span></a>
     <nav>
       <a href="#tjanster">Tjänster</a>
+      <a href="#tillagg">Tillägg</a>
       <a href="#sa-gar-det-till">Så går det till</a>
       <a href="#priser">Priser</a>
       <a href="#fragor">Frågor</a>
@@ -146,6 +150,63 @@
     </div>
   </section>
 
+  <section id="tillagg">
+    <div class="wrap">
+      <h2>Tilläggstjänster</h2>
+      <p class="lead">Kan göras tillsammans med en optimering eller separat. Vilka som går att göra beror på bilens styrdon och mjukvaruversion.</p>
+      <div class="grid">
+        <div class="card small">
+          <h3>Start/stopp av</h3>
+          <p>Motorn stängs inte längre av automatiskt vid stillastående.</p>
+        </div>
+        <div class="card small">
+          <h3>Start/stopp – omvänt läge</h3>
+          <p>Start/stopp är avstängt när bilen startas och slås på med knappen i stället för tvärtom.</p>
+        </div>
+        <div class="card small">
+          <h3>Hastighetsspärr bort</h3>
+          <p>Tar bort tillverkarens elektroniska toppfartsbegränsning.</p>
+        </div>
+        <div class="card small">
+          <h3>Varvtalsspärr vid stillastående</h3>
+          <p>Tar bort begränsningen av varvtalet när bilen står still.</p>
+        </div>
+        <div class="card small">
+          <h3>Momentupplåsning (VAG)</h3>
+          <p>Låser upp momentgränsen som annars håller tillbaka en Stage 1 på vissa VAG-bilar.</p>
+        </div>
+        <div class="card small">
+          <h3>Kalibrering för MAP-givare</h3>
+          <p>Anpassar styrdonet till en eftermonterad laddtrycksgivare som mäter högre tryck än originalet.</p>
+        </div>
+        <div class="card small">
+          <h3>Kalibrering för högtryckspump</h3>
+          <p>Anpassar bränslekartorna till en uppgraderad högtryckspump.</p>
+        </div>
+        <div class="card small">
+          <h3>Sänkt motortemperatur</h3>
+          <p>Ändrade börvärden för kylningen för att minska värmebelastningen på motorn.</p>
+        </div>
+        <div class="card small">
+          <h3>Varmstartsfix</h3>
+          <p>Åtgärdar svårstartad motor i varmt tillstånd på berörda modeller.</p>
+        </div>
+        <div class="card small">
+          <h3>Kallstartsskrammel</h3>
+          <p>Åtgärdar skrammel vid kallstart på berörda modeller.</p>
+        </div>
+        <div class="card small">
+          <h3>Korrigering av oljetryck</h3>
+          <p>Rättar en felaktigt låg oljetrycksinställning på berörda motorer.</p>
+        </div>
+        <div class="card small">
+          <h3>Krypfunktion av</h3>
+          <p>Automatlådan kryper inte framåt när bromsen släpps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="sa-gar-det-till">
     <div class="wrap">
       <h2>Så går det till</h2>
@@ -195,6 +256,10 @@
           <tr>
             <td>Stage 3 / specialbygge<small>Pris sätts efter genomgång av bygget</small></td>
             <td class="price">offert</td>
+          </tr>
+          <tr>
+            <td>Tilläggstjänst<small>Per tjänst, separat eller tillsammans med en optimering</small></td>
+            <td class="price">från <span class="todo">0 000 kr</span></td>
           </tr>
           <tr>
             <td>Återställning till original<small>För bilar som optimerats här</small></td>
