@@ -38,6 +38,9 @@
   .hero h1 { margin: 0 0 16px; font-size: clamp(32px, 6vw, 52px); line-height: 1.12; color: #fff; max-width: 15em; }
   .hero p { margin: 0 0 28px; max-width: 38em; color: var(--muted); font-size: 18px; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: center; }
+  .photos { padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .photos .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .photos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
   figure { margin: 0; }
   figure img { display: block; max-width: 100%; height: auto; }
   figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
@@ -128,6 +131,12 @@
     </div>
   </div>
 
+  <div class="photos">
+    <div class="wrap">
+      <img src="images/bmw-front.jpg" alt="Vit BMW 3-serie sedd framifrån" width="1280" height="721">
+      <img src="images/bmw-touring.jpg" alt="Vit BMW M3 Touring" width="1280" height="721" loading="lazy">
+    </div>
+  </div>
   <section id="tjanster">
     <div class="wrap">
       <h2>Tjänster</h2>
@@ -232,6 +241,14 @@
         <div class="card small">
           <h3>Halvmotorläge av</h3>
           <p>Motorn går alltid på alla cylindrar, utan cylinderavstängning.</p>
+        </div>
+        <div class="card small">
+          <h3>Bänkflash</h3>
+          <p>Styrdonet tas ur bilen och läses och skrivs på bänk, för styrdon som inte går att nå via diagnosuttaget.</p>
+        </div>
+        <div class="card small">
+          <h3>Immo off</h3>
+          <p>Startspärren kopplas bort i motorstyrdonet, till exempel vid motorbyte eller byte av styrdon. Görs bara när du kan visa att bilen är din.</p>
         </div>
       </div>
     </div>
