@@ -293,7 +293,7 @@
   /* Mobilmeny */
   .menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: transparent; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
   .menu-btn span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s, opacity .2s; }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .js .menu-btn { display: flex; }
     .js header .wrap { flex-wrap: wrap; }
     .js header nav { display: none; width: 100%; flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0; padding: 4px 0 14px; overflow: visible; }
@@ -483,6 +483,12 @@
   .stat-bar b.add { background: var(--accent); }
   #jobb .note { margin-top: 14px; }
   @media (max-width: 700px) { .jobs { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Öppen mobilmeny */
+  @media (max-width: 899px) {
+    .js header nav a.nav-cta { justify-content: center; border-radius: 4px; }
+    .js header.open .wrap { padding-top: 8px; }
+  }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -499,7 +505,7 @@
       <a href="#priser">Priser</a>
       <a href="#tillagg">Tillägg</a>
       <a href="#sa-gar-det-till">Så går det till</a>
-      <a href="#recensioner">Recensioner</a>
+      <a href="#jobb">Jobb</a><a href="#recensioner">Recensioner</a>
       <a href="#fragor">Frågor</a>
       <a class="nav-cta" href="#kontakt">Kontakt</a>
     </nav>
@@ -883,7 +889,7 @@
       <a href="#tjanster">Tjänster</a>
       <a href="#priser">Priser</a>
       <a href="#tillagg">Tillägg</a>
-      <a href="#recensioner">Recensioner</a>
+      <a href="#jobb">Jobb</a><a href="#recensioner">Recensioner</a>
       <a href="#fragor">Frågor</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
