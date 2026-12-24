@@ -86,17 +86,17 @@ header nav a.nav-cta.active { box-shadow: 0 0 0 3px rgba(225, 29, 46, .3); }
 .menu-btn { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--border); border-radius: 4px; }
 .menu-btn span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s, opacity .2s; }
 
-/* Fällbar meny. Utan JavaScript leder knappen till menyn i sidfoten. */
+/* Fällbar meny, som läggs ovanpå sidan så att inget innehåll flyttar sig.
+   Utan JavaScript leder knappen till menyn i sidfoten. */
 @media (max-width: 899px) {
   .menu-btn { display: flex; }
-  header nav { display: none; flex-direction: column; flex-wrap: nowrap; gap: 0; width: 100%; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); margin: 0; padding: 4px 0 14px; overflow-y: auto; overscroll-behavior: contain; }
+  header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; flex-wrap: nowrap; gap: 0; max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); margin: 0; padding: 4px 20px 16px; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--border); background: var(--bg); box-shadow: 0 24px 40px rgba(0, 0, 0, .55); }
   header nav a { flex-shrink: 0; padding: 13px 4px; border-bottom: 1px solid var(--border); font-size: 17px; }
   header nav a:hover { border-color: var(--border); }
   header nav a:focus-visible { outline-color: #fff; outline-offset: -2px; }   /* innanför kanten, för menyn klipper det som sticker ut */
   header nav a.active { border-color: var(--border); color: var(--accent-text); }
   header nav a.nav-cta { justify-content: center; margin-top: 14px; padding: 13px 16px; border-bottom: 0; color: #fff; font-size: 17px; }
   header.open { background: var(--bg); }
-  header.open .wrap { padding-top: 8px; }
   header.open nav { display: flex; }
   header.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   header.open .menu-btn span:nth-child(2) { opacity: 0; }
