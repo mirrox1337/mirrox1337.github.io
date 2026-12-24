@@ -122,7 +122,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   function clean(v, max) {
     return String(v || "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202f\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
   }
-  // "Boka Stage N" leder till formuläret med tjänsten förvald.
+  // "Boka Stag N" leder till formuläret med tjänsten förvald.
   // Utan JavaScript fungerar länkarna som vanliga WhatsApp-länkar.
   Array.prototype.forEach.call(document.querySelectorAll("a[data-tjanst]"), function (a) {
     a.addEventListener("click", function (e) {
@@ -170,8 +170,15 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     lines.push("Önskar: " + tjanst);
     if (text) lines.push("Meddelande: " + text);
     var url = "https://wa.me/46736863747?text=" + encodeURIComponent(lines.join("\n"));
-    var w = window.open(url, "_blank", "noopener");
-    if (!w) location.href = url;
+    // En vanlig länk i stället för window.open: med "noopener" svarar
+    // window.open alltid null, så det går inte att se om fliken öppnades.
+    var link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   });
 })();
 
