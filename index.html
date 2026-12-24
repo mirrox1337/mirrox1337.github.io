@@ -470,8 +470,7 @@
 
   /* Utförda jobb */
   .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .card.job { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-  .job img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 2px solid var(--accent); }
+  .card.job { padding: 0; overflow: hidden; border-top: 2px solid var(--accent); }
   .job-body { padding: 22px 24px 24px; }
   .job-body h3 { margin: 0 0 14px; font-size: 22px; }
   .stat { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 4px 12px; margin-top: 14px; }
@@ -764,7 +763,6 @@
       <p class="lead">Några av bilarna vi har optimerat.</p>
       <div class="jobs">
         <article class="card job">
-          <img src="images/jobb-520d.jpg" alt="Förarplats i BMW 520d F11 under körning" width="960" height="600" loading="lazy">
           <div class="job-body">
             <span class="tag">Stag 1</span>
             <h3>BMW 520d F11</h3>
@@ -775,7 +773,6 @@
           </div>
         </article>
         <article class="card job">
-          <img src="images/jobb-320d.jpg" alt="Förarplats i BMW 320d E46 under körning på natten" width="960" height="600" loading="lazy">
           <div class="job-body">
             <span class="tag">Optimering + downpipe</span>
             <h3>BMW 320d E46</h3>
