@@ -40,16 +40,36 @@
   if (!bar || !head) return;
   var links = [].slice.call(document.querySelectorAll("#meny a"));
   var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  // Var man är: vilken del, och hur långt in i den
+  var width = innerWidth, now = null, part = 0;
   function tick() {
     var max = document.documentElement.scrollHeight - innerHeight, cur = -1;
-    bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    // Hur stor del som är läst, 0 till 1. Safari låter sidan studsa förbi kanterna.
+    var read = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + (1 - read) + ")";
     head.classList.toggle("scrolled", scrollY > 8);
     secs.forEach(function (el, n) { if (el && el.getBoundingClientRect().top <= 120) cur = n; });
     if (max > 0 && scrollY >= max - 2) cur = secs.length - 1;
-    links.forEach(function (a, n) { a.classList.toggle("active", n === cur); });
+    links.forEach(function (a, n) {
+      a.classList.toggle("active", n === cur);
+      if (n === cur) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+    if (innerWidth !== width) return;
+    now = secs[cur];
+    if (now) part = (120 - now.getBoundingClientRect().top) / now.offsetHeight;
   }
   addEventListener("scroll", tick, { passive: true });
-  addEventListener("resize", tick);
+  // När telefonen vrids eller fönstret ändrar bredd får delarna nya höjder. Då rullar
+  // sidan tillbaka till samma ställe, i stället för att visa något helt annat.
+  addEventListener("resize", function () {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      if (now) scrollBy({ top: now.getBoundingClientRect().top + part * now.offsetHeight - 120, behavior: "instant" });
+    }
+    tick();
+  });
+  // Sidan kan bli längre eller kortare utan att man rullar, till exempel av "Visa fler"
+  if (window.ResizeObserver) new ResizeObserver(tick).observe(document.body);
   tick();
 })();
 
@@ -76,15 +96,16 @@
   btn.hidden = false;
   label();
   addEventListener("resize", label);
-  btn.addEventListener("click", function () {
+  btn.addEventListener("click", function (e) {
     var open = btn.getAttribute("aria-expanded") !== "true", first = hidden()[0];
     var top = btn.getBoundingClientRect().top;
     list.classList.toggle("collapsed", !open);
     btn.setAttribute("aria-expanded", open);
     label();
     // Vid "Visa fler" fortsätter man vid det första nya kortet. Vid "Visa
-    // färre" ligger knappen kvar på samma ställe på skärmen.
-    if (open && first) { first.tabIndex = -1; first.focus(); }
+    // färre" ligger knappen kvar på samma ställe på skärmen. Ringen runt kortet
+    // visas bara när man använder tangentbord (e.detail är 0), även i Safari.
+    if (open && first) { first.tabIndex = -1; first.focus({ focusVisible: !e.detail }); }
     if (!open) scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: "instant" });
   });
 })();

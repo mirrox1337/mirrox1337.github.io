@@ -33,11 +33,34 @@ Syns en recension inte? Öppna sidan på en dator, tryck F12 och välj Console. 
 
 ## Lägga till ett utfört jobb
 
-Kopiera ett av korten under `<section id="jobb">` i `index.html` och byt:
+Kopiera ett av jobben under `<section id="jobb">` i `index.html`, från `<article class="card job">` till och med `</article>`, och byt:
 
-1. etiketten, till exempel `Stag 1`
-2. bilen
+1. bilen
+2. vad som gjordes, till exempel `Stag 1`
 3. siffrorna före och efter, och ökningen, till exempel `+36`
 4. `value` och `max` i de två staplarna, en för effekt och en för vridmoment: `value` är före och `max` är efter
 
-Korten fördelar sig själva på raderna, hur många de än är.
+Varje jobb får en egen rad, hur många de än är.
+
+## Ändra ett pris
+
+Priset för Stag 1 står på sex ställen i `index.html`. Sök efter `2 495` och byt på alla:
+
+- två gånger högst upp i filen, i texterna som visas på Google och när länken delas
+- i toppen av sidan
+- under Tjänster
+- två gånger under Priser, en för diesel och en för bensin
+
+De två översta raderna i tabellen under Priser visas med störst siffror, så låt dem vara de med fast pris.
+
+## Lägga till en tilläggstjänst
+
+Kopiera ett av korten under `<section id="tillagg">` i `index.html`, från `<div class="card small …">` till och med dess `</div>`, och byt rubriken och texten.
+
+Ordet som börjar med `ic-` väljer ikon: `ic-power`, `ic-flame`, `ic-gauge`, `ic-sound`, `ic-cyl`, `ic-key`, `ic-unlock`, `ic-wrench`, `ic-sliders`, `ic-temp`, `ic-drop` eller `ic-gear`. Utan ett sådant ord visas en bock.
+
+Tjänsterna visas i samma ordning som i filen. De första syns direkt, 4 på mobilen och 9 på datorn, och resten bakom "Visa fler". Siffran på knappen räknas ut av sig själv.
+
+## Lägga till en fråga
+
+Kopiera en av frågorna under `<section id="fragor">` i `index.html`, från `<details>` till och med `</details>`. Frågan står i `<summary>` och svaret i `<p>`.
