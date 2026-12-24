@@ -467,6 +467,23 @@
   .cta .button { color: #052e16; }
   .js .ask:not([hidden]) + .plain-link .button { color: var(--text); }
   nav a, footer nav a { min-height: 40px; display: inline-flex; align-items: center; }
+
+  /* Utförda jobb */
+  .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card.job { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .job img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 2px solid var(--accent); }
+  .job-body { padding: 22px 24px 24px; }
+  .job-body h3 { margin: 0 0 14px; font-size: 22px; }
+  .stat { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 4px 12px; margin-top: 14px; }
+  .stat-name { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .stat-val { font-family: "Sora", sans-serif; font-weight: 700; font-size: 18px; color: var(--text); }
+  .stat-val i { font-style: normal; color: var(--muted); font-weight: 400; }
+  .stat-gain { font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px; color: #052e16; background: #22c55e; padding: 2px 8px; border-radius: 4px; }
+  .stat-bar { grid-column: 1 / -1; display: flex; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .stat-bar b { display: block; height: 100%; background: #e4e4e7; }
+  .stat-bar b.add { background: var(--accent); }
+  #jobb .note { margin-top: 14px; }
+  @media (max-width: 700px) { .jobs { grid-template-columns: minmax(0, 1fr); } }
 </style>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -738,6 +755,38 @@
           <p>Den nya mjukvaran, framtagen för bilens motor och styrdon, skrivs in i styrdonet.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="jobb">
+    <div class="wrap">
+      <h2>Utförda jobb</h2>
+      <p class="lead">Några av bilarna vi har optimerat.</p>
+      <div class="jobs">
+        <article class="card job">
+          <img src="images/jobb-520d.jpg" alt="Förarplats i BMW 520d F11 under körning" width="960" height="600" loading="lazy">
+          <div class="job-body">
+            <span class="tag">Stag 1</span>
+            <h3>BMW 520d F11</h3>
+            <div class="stat"><span class="stat-name">Effekt</span><span class="stat-val">184 <i>→</i> 220 hk</span><span class="stat-gain">+36</span>
+              <span class="stat-bar"><b style="width:83.6%"></b><b class="add" style="width:16.4%"></b></span></div>
+            <div class="stat"><span class="stat-name">Vridmoment</span><span class="stat-val">380 <i>→</i> 440 Nm</span><span class="stat-gain">+60</span>
+              <span class="stat-bar"><b style="width:86.4%"></b><b class="add" style="width:13.6%"></b></span></div>
+          </div>
+        </article>
+        <article class="card job">
+          <img src="images/jobb-320d.jpg" alt="Förarplats i BMW 320d E46 under körning på natten" width="960" height="600" loading="lazy">
+          <div class="job-body">
+            <span class="tag">Optimering + downpipe</span>
+            <h3>BMW 320d E46</h3>
+            <div class="stat"><span class="stat-name">Effekt</span><span class="stat-val">150 <i>→</i> 190 hk</span><span class="stat-gain">+40</span>
+              <span class="stat-bar"><b style="width:78.9%"></b><b class="add" style="width:21.1%"></b></span></div>
+            <div class="stat"><span class="stat-name">Vridmoment</span><span class="stat-val">330 <i>→</i> 400 Nm</span><span class="stat-gain">+70</span>
+              <span class="stat-bar"><b style="width:82.5%"></b><b class="add" style="width:17.5%"></b></span></div>
+          </div>
+        </article>
+      </div>
+      <p class="note">Effekt och vridmoment efter optimering är mjukvaruleverantörens beräknade värden.</p>
     </div>
   </section>
 
